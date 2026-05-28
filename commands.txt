@@ -1,0 +1,4 @@
+npm run db:schema
+npm run db:seed
+npm run db:indexes
+npm run dev
