@@ -29,6 +29,7 @@ export default async function RootLayout({
             <Link href="/shipments/new">Create</Link>
             <Link href="/assignments">Assign</Link>
             <Link href="/reports">Reports</Link>
+            <Link href="/db">ADBMS</Link>
           </nav>
           <div className="auth-area">
             {user ? (

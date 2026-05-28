@@ -32,6 +32,10 @@ export async function query<T extends QueryResultRow = QueryResultRow>(
   return getPool().query<T>(text, params);
 }
 
+export async function getClient(): Promise<PoolClient> {
+  return getPool().connect();
+}
+
 export async function withTransaction<T>(
   handler: (client: PoolClient) => Promise<T>
 ): Promise<T> {

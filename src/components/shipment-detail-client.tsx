@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 
 type Shipment = {
@@ -87,6 +88,11 @@ export function ShipmentDetailClient({ trackingNumber }: { trackingNumber: strin
         </p>
         <p>
           {shipment.payment_method} payment is {shipment.payment_status}; Rs. {shipment.amount}
+        </p>
+        <p>
+          <Link className="button" href={`/track/${shipment.tracking_number}`}>
+            Open live map
+          </Link>
         </p>
       </section>
       <form className="form" onSubmit={updateStatus}>
