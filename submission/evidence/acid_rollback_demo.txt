@@ -1,0 +1,35 @@
+Evidence: ACID Rollback Demo
+
+Query:
+
+BEGIN;
+
+INSERT INTO shipments(
+  tracking_number, sender_name, sender_phone, receiver_name, receiver_phone,
+  receiver_address, origin_hub_id, destination_hub_id, weight_kg, service_type,
+  expected_delivery_date
+)
+VALUES (
+  'LDM-ROLLBACK-DEMO', 'Sender', '+92',
+  'Receiver', '+92', 'Address',
+  1, 2, 2.5, 'standard', CURRENT_DATE + 2
+);
+
+INSERT INTO payments(shipment_id, method, amount, status)
+VALUES (currval('shipments_id_seq'), 'cod', -1, 'pending');
+
+ROLLBACK;
+
+Expected result:
+- Payment insert fails due to CHECK(amount >= 0).
+- Transaction rolls back.
+- Shipment should not remain in the database.
+
+Verification:
+
+SELECT *
+FROM shipments
+WHERE tracking_number = 'LDM-ROLLBACK-DEMO';
+
+Expected: 0 rows.
+

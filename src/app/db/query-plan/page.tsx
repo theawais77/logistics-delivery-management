@@ -1,4 +1,4 @@
-import { QueryPlanClient } from "@/components/db/query-plan-client";
+import { QueryPlanLazy } from "@/components/db/query-plan-lazy";
 
 export default function QueryPlanPage() {
   return (
@@ -10,7 +10,7 @@ export default function QueryPlanPage() {
           and renders the plan as a cost-coloured tree — darker nodes contribute more to total cost.
         </p>
       </div>
-      <QueryPlanClient />
+      <QueryPlanLazy />
     </div>
   );
 }

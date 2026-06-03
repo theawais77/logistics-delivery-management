@@ -1,0 +1,17 @@
+Evidence: Partitioning Demo
+
+Query:
+
+EXPLAIN ANALYZE
+SELECT *
+FROM driver_location_history_partitioned
+WHERE recorded_at >= '2026-06-01'
+  AND recorded_at < '2026-07-01'
+ORDER BY recorded_at DESC;
+
+Expected:
+PostgreSQL should scan only the June 2026 partition when partition pruning applies.
+
+Why this helps:
+Partitioning keeps large time-series tables manageable and improves date-range queries.
+

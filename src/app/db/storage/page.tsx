@@ -1,4 +1,4 @@
-import { StorageClient } from "@/components/db/storage-client";
+import { StorageLazy } from "@/components/db/storage-lazy";
 
 export default function StoragePage() {
   return (
@@ -11,7 +11,7 @@ export default function StoragePage() {
           friends. Bloated tables (high <em>dead tuples</em>) can be cleaned with VACUUM.
         </p>
       </div>
-      <StorageClient />
+      <StorageLazy />
     </div>
   );
 }

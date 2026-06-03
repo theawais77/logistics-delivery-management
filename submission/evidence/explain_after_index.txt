@@ -1,0 +1,26 @@
+Evidence: Query Optimization After Index
+
+Run after:
+
+CREATE INDEX idx_shipments_status_created_at
+ON shipments(status, created_at DESC);
+
+Then run:
+
+EXPLAIN ANALYZE
+SELECT id, tracking_number
+FROM shipments
+WHERE status = 'in_transit'
+ORDER BY created_at DESC
+LIMIT 50;
+
+What to look for:
+- Index Scan or Bitmap Index Scan
+- Lower execution time
+- Reduced sort cost
+
+Why this matters:
+The index matches the WHERE condition and ORDER BY pattern.
+
+Paste actual Neon output here after running the query.
+

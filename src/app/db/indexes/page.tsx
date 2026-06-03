@@ -1,4 +1,4 @@
-import { IndexesClient } from "@/components/db/indexes-client";
+import { IndexesLazy } from "@/components/db/indexes-lazy";
 
 export default function IndexesPage() {
   return (
@@ -11,7 +11,7 @@ export default function IndexesPage() {
           to make the speed difference visible.
         </p>
       </div>
-      <IndexesClient />
+      <IndexesLazy />
     </div>
   );
 }

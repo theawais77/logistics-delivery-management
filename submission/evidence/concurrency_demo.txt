@@ -1,0 +1,31 @@
+Evidence: Concurrency Control Demo
+
+Concept:
+Row-level locking using SELECT ... FOR UPDATE.
+
+Tab A:
+
+BEGIN;
+SELECT id, status FROM shipments WHERE id = 1 FOR UPDATE;
+
+Keep Tab A open.
+
+Tab B:
+
+BEGIN;
+SELECT id, status FROM shipments WHERE id = 1 FOR UPDATE;
+
+Expected:
+Tab B waits because Tab A holds the row lock.
+
+Tab A:
+
+UPDATE shipments SET status = 'assigned' WHERE id = 1;
+COMMIT;
+
+Expected:
+Tab B resumes after Tab A commits. Any assignment logic should now reject the shipment if it is no longer assignable.
+
+Why this helps:
+Prevents two staff users from assigning the same shipment at the same time.
+

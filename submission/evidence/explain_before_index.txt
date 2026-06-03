@@ -1,0 +1,21 @@
+Evidence: Query Optimization Before Index
+
+Run before creating the matching index:
+
+EXPLAIN ANALYZE
+SELECT id, tracking_number
+FROM shipments
+WHERE status = 'in_transit'
+ORDER BY created_at DESC
+LIMIT 50;
+
+What to look for:
+- Sequential Scan or large scan cost
+- Sort step before LIMIT
+- Higher execution time
+
+Why this matters:
+Without a composite index on (status, created_at DESC), PostgreSQL must filter and sort more rows.
+
+Paste actual Neon output here after running the query.
+

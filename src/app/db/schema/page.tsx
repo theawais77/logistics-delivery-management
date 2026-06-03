@@ -1,4 +1,4 @@
-import { SchemaExplorer } from "@/components/db/schema-explorer";
+import { SchemaExplorerLazy } from "@/components/db/schema-explorer-lazy";
 
 export default function SchemaPage() {
   return (
@@ -9,7 +9,7 @@ export default function SchemaPage() {
           The diagram is generated live from <code>information_schema</code>. Drag nodes to rearrange; click a table to inspect columns, constraints, indexes and normalization notes.
         </p>
       </div>
-      <SchemaExplorer />
+      <SchemaExplorerLazy />
     </div>
   );
 }

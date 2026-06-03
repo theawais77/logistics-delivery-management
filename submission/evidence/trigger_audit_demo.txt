@@ -1,0 +1,19 @@
+Evidence: Trigger and Audit Demo
+
+Query:
+
+UPDATE shipments
+SET status = 'delayed'
+WHERE id = 1;
+
+SELECT table_name, record_id, action, old_data, new_data, changed_at
+FROM audit_logs
+ORDER BY changed_at DESC
+LIMIT 5;
+
+Expected:
+An audit row appears with old status and new status.
+
+Why this helps:
+The database automatically records important changes even if the application does not manually insert audit rows.
+

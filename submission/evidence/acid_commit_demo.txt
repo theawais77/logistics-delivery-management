@@ -1,0 +1,22 @@
+Evidence: ACID Commit Demo
+
+Query:
+
+SELECT * FROM create_logistics_shipment(
+  (SELECT id FROM users WHERE email = 'customer@ldm.test'),
+  'ACID Sender', '+92-300-1234567',
+  'ACID Receiver', '+92-321-7654321',
+  'ACID demo address',
+  (SELECT id FROM hubs ORDER BY id LIMIT 1),
+  (SELECT id FROM hubs ORDER BY id OFFSET 1 LIMIT 1),
+  2.5, 'standard', 'cod', 1500
+);
+
+Expected result:
+- One shipment row is created.
+- One payment row is created.
+- One shipment event row is created.
+
+Why this proves ACID:
+All related rows are created together as one logical operation.
+

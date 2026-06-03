@@ -1,0 +1,24 @@
+Evidence: Storage and Statistics Demo
+
+Query:
+
+SELECT
+  s.relname,
+  s.n_live_tup,
+  s.n_dead_tup,
+  pg_size_pretty(pg_total_relation_size(c.oid)) AS total_size,
+  pg_size_pretty(pg_relation_size(c.oid)) AS heap_size,
+  pg_size_pretty(pg_indexes_size(c.oid)) AS index_size
+FROM pg_stat_user_tables s
+JOIN pg_class c ON c.relname = s.relname
+ORDER BY pg_total_relation_size(c.oid) DESC;
+
+What to explain:
+- live tuples = active rows
+- dead tuples = old row versions waiting for vacuum
+- heap size = table data size
+- index size = index storage
+
+Why this helps:
+Shows understanding of PostgreSQL storage and maintenance concepts.
+
