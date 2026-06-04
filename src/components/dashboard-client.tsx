@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DashboardCharts } from "@/components/dashboard-charts";
 
 type Stats = {
   total_shipments: number;
@@ -16,7 +17,7 @@ const emptyStats: Stats = {
   delayed_shipments: 0
 };
 
-export function DashboardClient() {
+export function DashboardClient({ showCharts = true }: { showCharts?: boolean }) {
   const [stats, setStats] = useState<Stats>(emptyStats);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -45,14 +46,15 @@ export function DashboardClient() {
   return (
     <>
       {error && <p className="notice error">{error}</p>}
-      <section className="grid">
+      <section className="grid stat-grid">
         {cards.map(([label, value]) => (
-          <article className="card" key={label}>
+          <article className="card stat-card" key={label}>
             <span className="muted">{label}</span>
             <div className="metric">{loading ? "..." : value}</div>
           </article>
         ))}
       </section>
+      {showCharts && <DashboardCharts />}
     </>
   );
 }

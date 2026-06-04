@@ -10,7 +10,9 @@
     "db:schema": "node scripts/run-sql.mjs src/sql/schema.sql",
     "db:seed": "node scripts/run-sql.mjs src/sql/seed.sql",
     "db:indexes": "node scripts/run-sql.mjs src/sql/indexes.sql",
-    "db:geo": "node scripts/run-sql.mjs src/sql/geo.sql"
+    "db:state-machine": "node scripts/run-sql.mjs src/sql/status_state_machine.sql",
+    "db:geo": "node scripts/run-sql.mjs src/sql/geo.sql",
+    "db:demo": "node scripts/run-sql.mjs src/sql/seed_demo.sql"
   },
   "dependencies": {
     "autoprefixer": "^10.5.0",

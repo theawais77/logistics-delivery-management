@@ -45,6 +45,9 @@ export async function createSession(label: string): Promise<Session> {
   const pid = pidRes.rows[0].pid;
   await client.query("SET lock_timeout = '15s'");
   await client.query("SET application_name = $1", [`adbms_demo_${label}`]);
+  // Concurrency playground sets arbitrary statuses; opt out of the
+  // business status state-machine for this dedicated demo session.
+  await client.query("SET ldm.bypass_state_machine = 'on'");
   const session: Session = {
     id: label,
     pid,
@@ -74,6 +77,13 @@ export async function destroySession(id: string) {
     }
     try {
       await s.client.query("ROLLBACK");
+    } catch {
+      // ignore
+    }
+    try {
+      // Clear session GUCs (incl. ldm.bypass_state_machine) so the pooled
+      // connection does not carry demo settings back into normal queries.
+      await s.client.query("RESET ALL");
     } catch {
       // ignore
     }

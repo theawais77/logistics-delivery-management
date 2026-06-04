@@ -7,6 +7,7 @@ import { shipmentSchema } from "@/lib/validators";
 
 export async function GET(request: Request) {
   try {
+    const user = await getCurrentUser();
     const url = new URL(request.url);
     const search = url.searchParams.get("search")?.trim();
     const status = url.searchParams.get("status")?.trim();
@@ -21,6 +22,22 @@ export async function GET(request: Request) {
     if (status) {
       values.push(status);
       where.push(`s.status = $${values.length}`);
+    }
+
+    // Role scoping: drivers see only shipments assigned to them; customers
+    // see only their own. Staff/admin (and the assignment screens) see all.
+    if (user?.role === "driver") {
+      values.push(user.id);
+      where.push(
+        `s.id IN (
+          SELECT da.shipment_id FROM delivery_assignments da
+          JOIN drivers d ON d.id = da.driver_id
+          WHERE d.user_id = $${values.length}
+        )`
+      );
+    } else if (user?.role === "customer") {
+      values.push(user.id);
+      where.push(`s.customer_id = $${values.length}`);
     }
 
     const result = await query(

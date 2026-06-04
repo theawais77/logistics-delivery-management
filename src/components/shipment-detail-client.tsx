@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import { ShipmentStepper } from "@/components/shipment-stepper";
+import { STATUS_LABELS, nextStatuses } from "@/lib/shipment-status";
 
 type Shipment = {
   id: string;
@@ -72,13 +74,22 @@ export function ShipmentDetailClient({ trackingNumber }: { trackingNumber: strin
   if (error && !shipment) return <p className="notice error">{error}</p>;
   if (!shipment) return <p className="muted">Loading shipment...</p>;
 
+  const options = nextStatuses(shipment.status);
+
   return (
-    <div className="grid">
+    <div className="detail-grid">
+      <section className="card span-2">
+        <div className="detail-head">
+          <div>
+            <span className="muted">Tracking number</span>
+            <h2 className="detail-title">{shipment.tracking_number}</h2>
+          </div>
+          <span className={`status status-${shipment.status}`}>{shipment.status.replace(/_/g, " ")}</span>
+        </div>
+        <ShipmentStepper status={shipment.status} />
+      </section>
       <section className="card">
-        <h2>{shipment.tracking_number}</h2>
-        <p>
-          <span className="status">{shipment.status}</span>
-        </p>
+        <h3 className="card-title">Shipment details</h3>
         <p>
           <strong>{shipment.sender_name}</strong> to <strong>{shipment.receiver_name}</strong>
         </p>
@@ -96,40 +107,49 @@ export function ShipmentDetailClient({ trackingNumber }: { trackingNumber: strin
         </p>
       </section>
       <form className="form" onSubmit={updateStatus}>
-        <h2>Update Status</h2>
-        <label>
-          Status
-          <select name="status" defaultValue={shipment.status}>
-            <option value="picked_up">Picked up</option>
-            <option value="in_transit">In transit</option>
-            <option value="arrived_at_hub">Arrived at hub</option>
-            <option value="out_for_delivery">Out for delivery</option>
-            <option value="delivered">Delivered</option>
-            <option value="delayed">Delayed</option>
-            <option value="cancelled">Cancelled</option>
-          </select>
-        </label>
-        <label>
-          Location
-          <input name="location" defaultValue={shipment.destination_hub} required />
-        </label>
-        <label>
-          Notes
-          <textarea name="notes" defaultValue="Status updated from frontend" />
-        </label>
-        {ok && <p className="notice ok">{ok}</p>}
-        {error && <p className="notice error">{error}</p>}
-        <button type="submit">Update with transaction</button>
+        <h3 className="card-title">Update status</h3>
+        <p className="muted hint">
+          Next states enforced by a DB state-machine trigger. Change + tracking event commit in one transaction.
+        </p>
+        {options.length === 0 ? (
+          <p className="muted">
+            Shipment is <strong>{shipment.status}</strong> — a terminal state. No further updates.
+          </p>
+        ) : (
+          <>
+            <label>
+              Status
+              <select name="status" defaultValue={options[0]}>
+                {options.map((s) => (
+                  <option key={s} value={s}>
+                    {STATUS_LABELS[s]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Location
+              <input name="location" defaultValue={shipment.destination_hub} required />
+            </label>
+            <label>
+              Notes
+              <textarea name="notes" defaultValue="Status updated from frontend" />
+            </label>
+            {ok && <p className="notice ok">{ok}</p>}
+            {error && <p className="notice error">{error}</p>}
+            <button type="submit">Update with transaction</button>
+          </>
+        )}
       </form>
-      <section className="card">
-        <h2>Tracking History</h2>
+      <section className="card span-2">
+        <h3 className="card-title">Tracking history</h3>
         <ul className="timeline">
           {events.map((item) => (
             <li key={item.id}>
-              <strong>{item.status}</strong>
-              <p>{item.location}</p>
-              <p className="muted">{item.notes}</p>
-              <small>{new Date(item.event_time).toLocaleString()}</small>
+              <span className={`status status-${item.status}`}>{item.status.replace(/_/g, " ")}</span>
+              <p className="timeline-loc">{item.location}</p>
+              {item.notes && <p className="muted">{item.notes}</p>}
+              <small className="muted">{new Date(item.event_time).toLocaleString()}</small>
             </li>
           ))}
         </ul>

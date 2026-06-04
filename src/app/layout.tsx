@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { LogoutButton } from "@/components/logout-button";
+import { MainNav } from "@/components/main-nav";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "Logistics Delivery Management",
@@ -17,30 +21,31 @@ export default async function RootLayout({
   const user = await getCurrentUser();
 
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body>
         <header className="topbar">
           <Link className="brand" href="/">
-            LDM
+            <span className="brand-mark">LDM</span>
+            <span className="brand-text">Logistics</span>
           </Link>
-          <nav>
-            <Link href="/dashboard">Dashboard</Link>
-            <Link href="/shipments">Shipments</Link>
-            <Link href="/shipments/new">Create</Link>
-            <Link href="/assignments">Assign</Link>
-            <Link href="/reports">Reports</Link>
-            <Link href="/db">ADBMS</Link>
-          </nav>
+          <MainNav role={user?.role ?? null} />
           <div className="auth-area">
             {user ? (
               <>
-                <span>{user.fullName}</span>
+                <span className="user-chip">
+                  <span className="user-name">{user.fullName}</span>
+                  <span className={`role-badge role-${user.role}`}>{user.role}</span>
+                </span>
                 <LogoutButton />
               </>
             ) : (
               <>
-                <Link href="/login">Login</Link>
-                <Link href="/register">Register</Link>
+                <Link className="nav-link" href="/login">
+                  Login
+                </Link>
+                <Link className="button" href="/register">
+                  Register
+                </Link>
               </>
             )}
           </div>

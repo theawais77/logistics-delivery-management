@@ -94,7 +94,9 @@ export function ShipmentsClient() {
                 {shipment.origin_hub} to {shipment.destination_hub}
               </td>
               <td>
-                <span className="status">{shipment.status}</span>
+                <span className={`status status-${shipment.status}`}>
+                  {shipment.status.replace(/_/g, " ")}
+                </span>
               </td>
               <td>
                 {shipment.payment_method} / {shipment.payment_status}

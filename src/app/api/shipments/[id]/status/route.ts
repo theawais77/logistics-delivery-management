@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { withTransaction } from "@/lib/db";
 import { handleRouteError, jsonError } from "@/lib/http";
+import { canTransition } from "@/lib/shipment-status";
 import { statusSchema } from "@/lib/validators";
 
 type Params = {
@@ -17,6 +18,18 @@ export async function POST(request: Request, { params }: Params) {
     const input = statusSchema.parse(await request.json());
 
     const shipment = await withTransaction(async (client) => {
+      const current = await client.query(`SELECT status FROM shipments WHERE id = $1`, [id]);
+      if (!current.rows[0]) {
+        throw new Error("Shipment not found.");
+      }
+
+      const from = current.rows[0].status as string;
+      // App-layer guard for a friendly message; the DB trigger
+      // enforce_shipment_status_transition is the real safety net.
+      if (from !== input.status && !canTransition(from, input.status)) {
+        throw new Error(`Cannot move shipment from "${from}" to "${input.status}".`);
+      }
+
       const shipmentResult = await client.query(
         `UPDATE shipments
          SET status = $1,
@@ -25,10 +38,6 @@ export async function POST(request: Request, { params }: Params) {
          RETURNING *`,
         [input.status, id]
       );
-
-      if (!shipmentResult.rows[0]) {
-        throw new Error("Shipment not found.");
-      }
 
       await client.query(
         `INSERT INTO shipment_events (shipment_id, status, location, notes)
