@@ -123,7 +123,7 @@ export function StorageClient() {
                   <td className="p-2 text-right">{t.index_pretty}</td>
                   <td className="p-2 text-right">{t.toast_pretty}</td>
                   <td className="p-2 text-right">{t.page_count}</td>
-                  <td className="p-2 text-[10px] text-muted">{lastVac ? new Date(lastVac).toLocaleString() : "—"}</td>
+                  <td className="p-2 text-[10px] text-muted">{lastVac ? new Date(lastVac).toLocaleString() : "-"}</td>
                   <td className="p-2">
                     <div className="flex gap-1">
                       <button

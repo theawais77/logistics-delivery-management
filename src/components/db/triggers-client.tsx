@@ -118,7 +118,7 @@ export function TriggersClient() {
               onClick={() => fire(s)}
               className="rounded border border-line bg-slate-50 px-2 py-1 text-xs font-bold text-ink hover:border-accent disabled:opacity-50"
             >
-              → {s}
+              Set {s}
             </button>
           ))}
         </div>
@@ -134,7 +134,7 @@ export function TriggersClient() {
               <li key={row.id} className="rounded border-l-4 border-accent bg-emerald-50 p-2 text-xs">
                 <div className="flex justify-between">
                   <strong>
-                    #{row.id} · {row.table_name} · {row.action}
+                    #{row.id} - {row.table_name} - {row.action}
                   </strong>
                   <span className="text-muted">{new Date(row.changed_at).toLocaleTimeString()}</span>
                 </div>

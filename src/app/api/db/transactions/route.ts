@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
       await client.query("ROLLBACK");
       steps.push({
         step: steps.length + 1,
-        label: "ROLLBACK (atomicity preserved — partial work discarded)",
+        label: "ROLLBACK (atomicity preserved - partial work discarded)",
         sql: "ROLLBACK",
         status: "rolled_back",
         duration_ms: Date.now() - started

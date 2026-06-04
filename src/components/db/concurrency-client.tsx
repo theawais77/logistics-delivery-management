@@ -120,7 +120,7 @@ export function ConcurrencyClient() {
           >
             {shipments.map((s) => (
               <option key={s.id} value={s.id}>
-                #{s.id} · {s.tracking_number} ({s.status})
+                #{s.id} - {s.tracking_number} ({s.status})
               </option>
             ))}
           </select>
@@ -199,14 +199,14 @@ function SessionPanel({
           onClick={() => onExec("lock")}
           className="rounded bg-amber-200 px-2 py-1 text-xs font-bold text-warn disabled:opacity-50"
         >
-          SELECT … FOR UPDATE
+          SELECT ... FOR UPDATE
         </button>
         <button
           disabled={!session}
           onClick={() => onExec("update", "in_transit")}
           className="rounded bg-blue-200 px-2 py-1 text-xs font-bold text-blue-800 disabled:opacity-50"
         >
-          UPDATE status → in_transit
+          UPDATE status to in_transit
         </button>
         <button
           disabled={!session}
@@ -226,7 +226,7 @@ function SessionPanel({
 
       {session?.pending && (
         <div className="mb-2 rounded border-l-4 border-warn bg-amber-50 p-2 text-xs">
-          <strong>Waiting:</strong> {session.pending.label} · {session.pending.waitingMs} ms
+          <strong>Waiting:</strong> {session.pending.label} - {session.pending.waitingMs} ms
         </div>
       )}
 
@@ -276,9 +276,9 @@ function LockPanel({ status }: { status: StatusResponse | null }) {
                 <td className="py-1 font-bold">{a.pid}</td>
                 <td>{a.state}</td>
                 <td>
-                  {a.wait_event_type ? `${a.wait_event_type}:${a.wait_event}` : "—"}
+                  {a.wait_event_type ? `${a.wait_event_type}:${a.wait_event}` : "-"}
                 </td>
-                <td>{a.xact_age_seconds ?? "—"}s</td>
+                <td>{a.xact_age_seconds ?? "-"}s</td>
               </tr>
             ))}
           </tbody>
@@ -301,7 +301,7 @@ function LockPanel({ status }: { status: StatusResponse | null }) {
               <tr key={`${l.pid}-${idx}`} className="border-t border-line">
                 <td className="py-1 font-bold">{l.pid}</td>
                 <td>{l.locktype}</td>
-                <td>{l.relation ?? l.transactionid ?? "—"}</td>
+                <td>{l.relation ?? l.transactionid ?? "-"}</td>
                 <td>{l.mode}</td>
                 <td>
                   {l.granted ? (

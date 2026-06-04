@@ -102,14 +102,14 @@ export function IndexesClient() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-3 rounded-lg border border-line bg-panel p-3 text-sm">
         <span>
-          <strong>{info?.shipmentCount ?? "—"}</strong> shipment rows
+          <strong>{info?.shipmentCount ?? "-"}</strong> shipment rows
         </span>
         <button
           onClick={seed}
           disabled={seedBusy}
           className="rounded bg-slate-200 px-3 py-1 text-xs font-bold text-ink disabled:opacity-50"
         >
-          {seedBusy ? "Seeding…" : "Generate 10,000 demo shipments"}
+          {seedBusy ? "Seeding..." : "Generate 10,000 demo shipments"}
         </button>
       </div>
 
@@ -135,7 +135,7 @@ export function IndexesClient() {
           disabled={busy}
           className="rounded bg-accent px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
         >
-          {busy ? "Running…" : "Drop → EXPLAIN → Create → EXPLAIN"}
+          {busy ? "Running..." : "Drop -> EXPLAIN -> Create -> EXPLAIN"}
         </button>
       </div>
 
@@ -158,11 +158,11 @@ export function IndexesClient() {
               <div>
                 Speedup:{" "}
                 <strong className="text-accent-strong">
-                  {(run.before["Execution Time"] / run.after["Execution Time"]).toFixed(2)}×
+                  {(run.before["Execution Time"] / run.after["Execution Time"]).toFixed(2)}x
                 </strong>
               </div>
               <div>
-                Planning before: {run.before["Planning Time"].toFixed(2)} ms · after:{" "}
+                Planning before: {run.before["Planning Time"].toFixed(2)} ms - after:{" "}
                 {run.after["Planning Time"].toFixed(2)} ms
               </div>
             </div>
@@ -193,7 +193,7 @@ export function IndexesClient() {
                     <td className="py-1 font-mono">{s.indexrelname}</td>
                     <td className="text-right">{s.idx_scan}</td>
                     <td className="text-right">{s.idx_tup_read}</td>
-                    <td className="text-right">{size?.pretty ?? "—"}</td>
+                    <td className="text-right">{size?.pretty ?? "-"}</td>
                   </tr>
                 );
               })}

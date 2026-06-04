@@ -5,7 +5,7 @@ export default function AssignmentsPage() {
     <>
       <section className="page-header">
         <h1>Driver Assignment</h1>
-        <p>Assign a shipment using a PostgreSQL transaction and row-level locks.</p>
+        <p>Dispatch shipments with a PostgreSQL transaction and row-level locking.</p>
       </section>
       <AssignmentClient />
     </>

@@ -10,7 +10,7 @@ export type ShipmentStatus =
   | "cancelled";
 
 // Allowed next states per current state. Mirrors the DB trigger in
-// src/sql/status_state_machine.sql — keep both in sync.
+// src/sql/status_state_machine.sql - keep both in sync.
 export const STATUS_TRANSITIONS: Record<ShipmentStatus, ShipmentStatus[]> = {
   created: ["assigned", "cancelled"],
   assigned: ["picked_up", "cancelled"],

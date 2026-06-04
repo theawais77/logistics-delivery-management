@@ -100,14 +100,14 @@ export function AuthForm({ mode }: Props) {
           type="password"
           required
           minLength={6}
-          placeholder="••••••••"
+          placeholder="********"
           value={mode === "login" ? password : undefined}
           onChange={mode === "login" ? (e) => setPassword(e.target.value) : undefined}
         />
       </label>
       {error && <p className="notice error">{error}</p>}
       <button type="submit" disabled={loading}>
-        {loading ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}
+        {loading ? "Please wait..." : mode === "login" ? "Sign in" : "Create account"}
       </button>
 
       {mode === "login" && (

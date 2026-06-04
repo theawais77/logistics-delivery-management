@@ -113,7 +113,7 @@ export function ShipmentDetailClient({ trackingNumber }: { trackingNumber: strin
         </p>
         {options.length === 0 ? (
           <p className="muted">
-            Shipment is <strong>{shipment.status}</strong> — a terminal state. No further updates.
+            Shipment is <strong>{shipment.status}</strong> - a terminal state. No further updates.
           </p>
         ) : (
           <>

@@ -147,7 +147,7 @@ export function QueryPlanClient() {
               <div style={{ fontWeight: 800, fontSize: 12 }}>{f.node["Node Type"]}</div>
               {subtitle && <div style={{ fontSize: 10, opacity: 0.85 }}>{subtitle}</div>}
               <div style={{ fontSize: 10, marginTop: 4 }}>
-                cost {f.node["Total Cost"].toFixed(1)} · {f.node["Actual Total Time"].toFixed(2)} ms ·{" "}
+                cost {f.node["Total Cost"].toFixed(1)} - {f.node["Actual Total Time"].toFixed(2)} ms -{" "}
                 {f.node["Actual Rows"]} rows
               </div>
             </div>
@@ -201,7 +201,7 @@ export function QueryPlanClient() {
             disabled={busy}
             className="mt-2 rounded bg-accent px-3 py-2 text-sm font-bold text-white disabled:opacity-60"
           >
-            {busy ? "Running…" : "EXPLAIN ANALYZE"}
+            {busy ? "Running..." : "EXPLAIN ANALYZE"}
           </button>
         </div>
       </div>
@@ -218,7 +218,7 @@ export function QueryPlanClient() {
               <strong>Planning Time:</strong> {plan["Planning Time"].toFixed(3)} ms
             </span>
             <span>
-              <strong>Top node:</strong> {plan.Plan["Node Type"]} · cost {plan.Plan["Total Cost"].toFixed(2)}
+              <strong>Top node:</strong> {plan.Plan["Node Type"]} - cost {plan.Plan["Total Cost"].toFixed(2)}
             </span>
           </div>
           <div className="h-[520px] rounded-lg border border-line bg-white">

@@ -4,56 +4,72 @@ const cards = [
   {
     href: "/db/schema",
     title: "Schema & Normalization",
-    blurb: "Live ER diagram pulled from information_schema. Click any table for columns, FKs and 1NF→3NF reasoning."
+    blurb: "Live ER diagram pulled from information_schema. Click any table for columns, FKs, and 1NF to 3NF reasoning.",
+    concept: "ERD"
   },
   {
     href: "/db/transactions",
     title: "Transactions & ACID",
-    blurb: "Step through a shipment-creation transaction. Watch BEGIN → INSERT × 3 → COMMIT or force a ROLLBACK."
+    blurb: "Step through shipment creation: BEGIN, three INSERTs, then COMMIT or forced ROLLBACK.",
+    concept: "ACID"
   },
   {
     href: "/db/concurrency",
     title: "Concurrency Control",
-    blurb: "Race two sessions against the same row. See SELECT FOR UPDATE block the second session, and inspect pg_locks live."
+    blurb: "Race two sessions against the same row. See SELECT FOR UPDATE block the second session.",
+    concept: "Locks"
   },
   {
     href: "/db/indexes",
     title: "Indexing Strategy",
-    blurb: "Drop and recreate indexes. Compare EXPLAIN ANALYZE plans and execution time side-by-side on a seeded dataset."
+    blurb: "Drop and recreate indexes. Compare EXPLAIN ANALYZE plans on seeded data.",
+    concept: "Indexes"
   },
   {
     href: "/db/query-plan",
     title: "Query Optimization",
-    blurb: "Paste any SELECT. See EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) rendered as a cost-coloured plan tree."
+    blurb: "Paste a SELECT query and render EXPLAIN ANALYZE as a cost-colored plan tree.",
+    concept: "Planner"
   },
   {
     href: "/db/storage",
     title: "Disk & Storage",
-    blurb: "Heap sizes, live/dead tuples, last vacuum. Trigger VACUUM ANALYZE and watch bloat go down."
+    blurb: "Heap sizes, live/dead tuples, last vacuum, and VACUUM ANALYZE maintenance.",
+    concept: "Storage"
   },
   {
     href: "/db/triggers",
     title: "Triggers & Audit",
-    blurb: "Defined triggers, function source, and a live tail of audit_logs as you change shipment statuses."
+    blurb: "Defined triggers, function source, and a live tail of audit_logs as shipment statuses change.",
+    concept: "Triggers"
   }
 ];
 
 export default function DbOverviewPage() {
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-      {cards.map((c) => (
-        <Link
-          key={c.href}
-          href={c.href}
-          className="group flex flex-col gap-3 rounded-xl border border-line bg-panel p-5 transition hover:border-accent hover:shadow-md"
-        >
-          <h2 className="text-lg font-extrabold text-accent-strong group-hover:underline">
-            {c.title}
-          </h2>
-          <p className="text-sm leading-relaxed text-muted">{c.blurb}</p>
-          <span className="mt-auto text-xs font-bold text-accent">Open demo →</span>
-        </Link>
-      ))}
+    <div className="db-overview">
+      <section className="card db-demo-guide">
+        <span className="eyebrow">Presentation order</span>
+        <h2>Use this path for viva</h2>
+        <ol className="demo-path">
+          <li>Schema and normalization</li>
+          <li>Transactions and rollback</li>
+          <li>Concurrency with row locks</li>
+          <li>Indexes and query plans</li>
+          <li>Triggers, audit, storage</li>
+        </ol>
+      </section>
+
+      <section className="concept-grid">
+        {cards.map((c) => (
+          <Link key={c.href} href={c.href} className="card concept-card db-concept-link">
+            <span className="eyebrow">{c.concept}</span>
+            <h2>{c.title}</h2>
+            <p className="muted">{c.blurb}</p>
+            <span className="quick-arrow">Open demo</span>
+          </Link>
+        ))}
+      </section>
     </div>
   );
 }

@@ -1,30 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Row = Record<string, unknown>;
 type Reports = Record<string, Row[]>;
 
-const META: Record<string, { title: string; blurb: string }> = {
+const META: Record<string, { title: string; blurb: string; concept: string }> = {
   statusDistribution: {
     title: "Status distribution",
-    blurb: "GROUP BY status — count of shipments in each lifecycle state."
+    blurb: "Count of shipments in each lifecycle state.",
+    concept: "GROUP BY"
   },
   activeByHub: {
     title: "Active shipments by hub",
-    blurb: "JOIN shipments → hubs, filtered to in-flight statuses, grouped by destination hub."
+    blurb: "In-flight shipments grouped by destination hub.",
+    concept: "JOIN + filtered aggregate"
   },
   driverPerformance: {
     title: "Driver performance",
-    blurb: "JOIN across assignments, drivers, users — assigned vs delivered per driver."
+    blurb: "Assigned vs delivered shipments per driver.",
+    concept: "multi-table JOIN"
   },
   paymentSummary: {
     title: "Payment summary",
-    blurb: "GROUP BY method, status with SUM(amount) — revenue and collection state."
+    blurb: "COD/prepaid revenue and collection state.",
+    concept: "SUM + GROUP BY"
   },
   delayedShipments: {
     title: "Delayed shipments",
-    blurb: "Active shipments past their expected_delivery_date."
+    blurb: "Active shipments past expected delivery date.",
+    concept: "date filter"
   }
 };
 
@@ -41,7 +46,7 @@ function humanize(key: string) {
 }
 
 function formatCell(key: string, value: unknown) {
-  if (value === null || value === undefined) return "—";
+  if (value === null || value === undefined) return "-";
   if (key === "status") {
     return <span className={`status status-${value}`}>{String(value).replace(/_/g, " ")}</span>;
   }
@@ -83,6 +88,7 @@ export function ReportsClient() {
   const [reports, setReports] = useState<Reports>({});
   const [plan, setPlan] = useState<string[]>([]);
   const [error, setError] = useState("");
+  const [active, setActive] = useState("statusDistribution");
 
   useEffect(() => {
     Promise.all([fetch("/api/reports"), fetch("/api/reports/explain")])
@@ -99,21 +105,75 @@ export function ReportsClient() {
     Object.keys(reports).filter((k) => !ORDER.includes(k))
   );
 
+  const summary = useMemo(() => {
+    const statusRows = reports.statusDistribution ?? [];
+    const paymentRows = reports.paymentSummary ?? [];
+    const activeRows = reports.activeByHub ?? [];
+    const delayedRows = reports.delayedShipments ?? [];
+    const totalShipments = statusRows.reduce((sum, row) => sum + Number(row.total ?? 0), 0);
+    const totalRevenue = paymentRows.reduce((sum, row) => sum + Number(row.total_amount ?? 0), 0);
+    const busiestHub = activeRows[0]?.name ? String(activeRows[0].name) : "-";
+    return { totalShipments, totalRevenue, busiestHub, delayedCount: delayedRows.length };
+  }, [reports]);
+
+  const activeRows = reports[active] ?? [];
+
   return (
-    <div className="report-stack">
+    <div className="analytics-layout">
       {error && <p className="notice error">{error}</p>}
-      {keys.map((name) => (
-        <section className="card report-card" key={name}>
-          <h3 className="card-title">{META[name]?.title ?? humanize(name)}</h3>
-          {META[name] && <p className="muted hint">{META[name].blurb}</p>}
-          <div className="table-scroll">
-            <DataTable rows={reports[name]} />
-          </div>
-        </section>
-      ))}
+      <section className="queue-summary">
+        <article className="card mini-stat">
+          <span className="muted">Shipments</span>
+          <strong>{summary.totalShipments}</strong>
+        </article>
+        <article className="card mini-stat">
+          <span className="muted">Revenue</span>
+          <strong>Rs. {summary.totalRevenue.toLocaleString()}</strong>
+        </article>
+        <article className="card mini-stat">
+          <span className="muted">Busiest hub</span>
+          <strong>{summary.busiestHub}</strong>
+        </article>
+        <article className="card mini-stat">
+          <span className="muted">Delayed</span>
+          <strong>{summary.delayedCount}</strong>
+        </article>
+      </section>
+
+      <section className="report-tabs">
+        {keys.map((name) => (
+          <button
+            key={name}
+            type="button"
+            className={active === name ? "secondary status-tab active" : "secondary status-tab"}
+            onClick={() => setActive(name)}
+          >
+            {META[name]?.title ?? humanize(name)}
+          </button>
+        ))}
+      </section>
+
       <section className="card report-card">
-        <h3 className="card-title">EXPLAIN ANALYZE</h3>
-        <p className="muted hint">Run before and after `npm run db:indexes` to compare query plans.</p>
+        <div className="section-head">
+          <div>
+            <span className="eyebrow">{META[active]?.concept ?? "SQL report"}</span>
+            <h2>{META[active]?.title ?? humanize(active)}</h2>
+            <p className="muted">{META[active]?.blurb ?? "Database-backed report query."}</p>
+          </div>
+        </div>
+        <div className="table-scroll">
+          <DataTable rows={activeRows} />
+        </div>
+      </section>
+
+      <section className="card report-card">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow">Query optimization</span>
+            <h2>EXPLAIN ANALYZE plan</h2>
+            <p className="muted">Use this before and after indexes to discuss scan type, cost, and execution time.</p>
+          </div>
+        </div>
         <pre>{plan.join("\n")}</pre>
       </section>
     </div>

@@ -51,7 +51,7 @@ export default async function DashboardPage() {
       <section className="dash-header">
         <div>
           <span className={`role-badge role-${role}`}>{role}</span>
-          <h1>Hi {firstName} 👋</h1>
+          <h1>Hi {firstName} </h1>
           <p className="muted">{meta.subtitle}</p>
         </div>
       </section>
@@ -61,7 +61,7 @@ export default async function DashboardPage() {
           <Link key={a.href} href={a.href} className="card quick-action">
             <h3>{a.title}</h3>
             <p className="muted">{a.desc}</p>
-            <span className="quick-arrow">Open →</span>
+            <span className="quick-arrow">Open</span>
           </Link>
         ))}
       </section>

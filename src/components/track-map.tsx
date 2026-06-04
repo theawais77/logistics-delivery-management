@@ -30,7 +30,7 @@ const destIcon = L.divIcon({
 
 const truckIcon = L.divIcon({
   className: "",
-  html: '<div style="background:#0f7a6f;color:white;font-size:14px;padding:6px 8px;border-radius:50%;box-shadow:0 0 0 4px rgba(15,122,111,0.25);">🚚</div>',
+  html: '<div style="background:#0f7a6f;color:white;font-size:14px;padding:6px 8px;border-radius:50%;box-shadow:0 0 0 4px rgba(15,122,111,0.25);">TRUCK</div>',
   iconSize: [34, 34],
   iconAnchor: [17, 17]
 });

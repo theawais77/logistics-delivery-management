@@ -55,7 +55,7 @@ export function TrackMapClient({ trackingNumber }: { trackingNumber: string }) {
   }, [trackingNumber]);
 
   if (err) return <p className="rounded bg-red-50 p-3 text-sm text-danger">{err}</p>;
-  if (!data) return <p className="text-sm text-muted">Loading…</p>;
+  if (!data) return <p className="text-sm text-muted">Loading...</p>;
 
   const { shipment, events, path } = data;
   const origin = shipment.origin_lat && shipment.origin_lng ? { lat: Number(shipment.origin_lat), lng: Number(shipment.origin_lng), name: shipment.origin_hub } : null;
@@ -77,10 +77,10 @@ export function TrackMapClient({ trackingNumber }: { trackingNumber: string }) {
         </div>
         <div className="text-xs">
           <div>
-            <strong>From:</strong> {shipment.sender_name} · {shipment.origin_hub}
+            <strong>From:</strong> {shipment.sender_name} - {shipment.origin_hub}
           </div>
           <div>
-            <strong>To:</strong> {shipment.receiver_name} · {shipment.destination_hub}
+            <strong>To:</strong> {shipment.receiver_name} - {shipment.destination_hub}
           </div>
           <div>
             <strong>Address:</strong> {shipment.receiver_address}

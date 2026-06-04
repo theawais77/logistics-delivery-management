@@ -57,7 +57,7 @@ export function TransactionsClient() {
           onClick={() => run(null)}
           className="rounded-md bg-accent px-3 py-2 text-sm font-bold text-white disabled:opacity-60"
         >
-          {running ? "Running…" : "Run happy-path transaction (COMMIT)"}
+          {running ? "Running..." : "Run happy-path transaction (COMMIT)"}
         </button>
         <button
           disabled={running}
@@ -115,7 +115,7 @@ export function TransactionsClient() {
                   </span>
                   <span className="text-xs">
                     {s.duration_ms} ms
-                    {typeof s.rowCount === "number" && ` · ${s.rowCount} row(s)`}
+                    {typeof s.rowCount === "number" && ` - ${s.rowCount} row(s)`}
                   </span>
                 </div>
                 <pre className="mt-2 overflow-auto rounded bg-slate-900 p-2 text-[11px] text-emerald-100">

@@ -962,6 +962,265 @@ pre {
   padding: 16px;
 }
 
+/* ---------- Workflow redesigns ---------- */
+.home-shell,
+.workflow-page,
+.analytics-layout,
+.db-overview {
+  display: grid;
+  gap: 18px;
+}
+
+.app-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #eef8f5 100%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  padding: 38px;
+}
+
+.eyebrow {
+  color: var(--accent-strong);
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.workflow-strip,
+.queue-summary,
+.concept-grid,
+.home-grid,
+.dispatch-preview {
+  display: grid;
+  gap: 14px;
+}
+
+.workflow-strip {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.workflow-step-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+}
+
+.workflow-step-card span,
+.step-label-pill {
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.workflow-step-card h3 {
+  font-size: 18px;
+  margin: 6px 0 0;
+}
+
+.home-grid {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.home-primary {
+  border-left: 4px solid var(--accent);
+}
+
+.demo-path {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+
+.demo-path li {
+  line-height: 1.45;
+}
+
+.concept-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.concept-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 150px;
+}
+
+.concept-card h2,
+.concept-card h3,
+.section-head h2,
+.db-explain-panel h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.concept-card p,
+.section-head p,
+.db-explain-panel p {
+  margin: 0;
+}
+
+.queue-summary {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.mini-stat {
+  display: grid;
+  gap: 8px;
+  min-height: 104px;
+}
+
+.mini-stat strong {
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.operations-card,
+.report-card {
+  display: grid;
+  gap: 16px;
+}
+
+.section-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.status-tabs,
+.report-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-tab {
+  min-height: 36px;
+  padding: 8px 12px;
+}
+
+.status-tab.active {
+  background: var(--accent-soft);
+  border-color: #b7ddd5;
+  color: var(--accent-strong);
+}
+
+.table-link {
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.compact {
+  min-height: 34px;
+  padding: 7px 10px;
+}
+
+.empty-state {
+  background: #fafbfc;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin: 0 0 6px;
+}
+
+.booking-layout,
+.dispatch-layout {
+  align-items: start;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+}
+
+.booking-form,
+.dispatch-form {
+  max-width: none;
+}
+
+.form-section {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.form-section h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.step-label-pill {
+  background: var(--accent-soft);
+  border-radius: 999px;
+  justify-self: start;
+  padding: 5px 10px;
+}
+
+.db-explain-panel {
+  display: grid;
+  gap: 12px;
+  position: sticky;
+  top: 88px;
+}
+
+.dispatch-preview {
+  grid-template-columns: 1fr;
+}
+
+.selection-card h3 {
+  font-size: 18px;
+  margin: 6px 0 4px;
+}
+
+.analytics-layout .report-card {
+  overflow: hidden;
+}
+
+.db-demo-guide {
+  background: linear-gradient(135deg, #ffffff 0%, #f7fbfa 100%);
+}
+
+.db-concept-link {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+
+.db-concept-link:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 900px) {
+  .workflow-strip,
+  .home-grid,
+  .booking-layout,
+  .dispatch-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .db-explain-panel {
+    position: static;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .detail-grid {

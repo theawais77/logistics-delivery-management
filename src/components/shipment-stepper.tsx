@@ -19,7 +19,7 @@ export function ShipmentStepper({ status }: { status: string }) {
         <ol className="stepper" data-state={status}>
           {FLOW.map((step, i) => (
             <li key={step.key} className={i === 0 ? "step done" : "step idle"}>
-              <span className="step-dot">{i === 0 ? "✓" : i + 1}</span>
+              <span className="step-dot">{i === 0 ? "OK" : i + 1}</span>
               <span className="step-label">{step.label}</span>
             </li>
           ))}
@@ -41,7 +41,7 @@ export function ShipmentStepper({ status }: { status: string }) {
           const state = i < activeIndex ? "done" : i === activeIndex ? "current" : "idle";
           return (
             <li key={step.key} className={`step ${state}`}>
-              <span className="step-dot">{state === "done" ? "✓" : i + 1}</span>
+              <span className="step-dot">{state === "done" ? "OK" : i + 1}</span>
               <span className="step-label">{step.label}</span>
             </li>
           );

@@ -26,7 +26,7 @@ const DEMOS: IndexDemo[] = [
   {
     id: "destination_status",
     label: "(destination_hub_id, status) composite",
-    description: "Hub workload — active shipments arriving at hub #2. Composite avoids re-scanning unrelated hubs.",
+    description: "Hub workload - active shipments arriving at hub #2. Composite avoids re-scanning unrelated hubs.",
     indexName: "idx_shipments_destination_status",
     createSql:
       "CREATE INDEX IF NOT EXISTS idx_shipments_destination_status ON shipments(destination_hub_id, status)",

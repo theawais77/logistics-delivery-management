@@ -15,19 +15,19 @@ export function AuthBrandPanel() {
       <div className="auth-brand-body">
         <h2>Move every parcel with confidence.</h2>
         <p>
-          A database-first logistics platform that tracks shipments from booking to delivery —
+          A database-first logistics platform that tracks shipments from booking to delivery -
           backed by advanced PostgreSQL features.
         </p>
         <ul className="auth-feature-list">
           {FEATURES.map((f) => (
             <li key={f}>
-              <span className="auth-feature-tick">✓</span>
+              <span className="auth-feature-tick">OK</span>
               {f}
             </li>
           ))}
         </ul>
       </div>
-      <p className="auth-brand-foot">ADBMS Project · Next.js · PostgreSQL on Neon</p>
+      <p className="auth-brand-foot">ADBMS Project - Next.js - PostgreSQL on Neon</p>
     </aside>
   );
 }

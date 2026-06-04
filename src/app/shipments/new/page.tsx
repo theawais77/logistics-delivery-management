@@ -5,7 +5,7 @@ export default function NewShipmentPage() {
     <>
       <section className="page-header">
         <h1>Create Shipment</h1>
-        <p>This form inserts shipment, payment, and first tracking event inside one transaction.</p>
+        <p>Book a parcel through a guided workflow backed by an atomic database transaction.</p>
       </section>
       <ShipmentCreateForm />
     </>

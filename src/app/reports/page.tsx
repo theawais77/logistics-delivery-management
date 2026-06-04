@@ -5,7 +5,7 @@ export default function ReportsPage() {
     <>
       <section className="page-header">
         <h1>Reports & Query Optimization</h1>
-        <p>Report queries show grouping, filtering, joins, and `EXPLAIN ANALYZE` output.</p>
+        <p>Review business reports and connect each one to the SQL concept behind it.</p>
       </section>
       <ReportsClient />
     </>

@@ -134,7 +134,7 @@ export function SchemaExplorer() {
           id: `${t.name}-${f.constraint_name}`,
           source: t.name,
           target: f.foreign_table_name,
-          label: `${f.column_name} → ${f.foreign_column_name}`,
+          label: `${f.column_name} -> ${f.foreign_column_name}`,
           markerEnd: { type: MarkerType.ArrowClosed, color: "#0f7a6f" },
           style: { stroke: "#0f7a6f", strokeWidth: 1.5 },
           labelStyle: { fontSize: 10, fill: "#5f6b74" }
@@ -181,7 +181,7 @@ export function SchemaExplorer() {
                     <span className="font-bold text-ink">{c.column_name}</span>
                     <span className="text-muted">
                       {c.data_type}
-                      {c.is_nullable === "NO" && " · NOT NULL"}
+                      {c.is_nullable === "NO" && " - NOT NULL"}
                     </span>
                   </li>
                 ))}

@@ -114,7 +114,7 @@ export function DashboardCharts() {
 
       <article className="card chart-card">
         <h3 className="card-title">Active shipments by hub</h3>
-        <p className="muted hint">JOIN shipments → hubs, filtered to in-flight statuses.</p>
+        <p className="muted hint">JOIN shipments to hubs, filtered to in-flight statuses.</p>
         {hubData.length === 0 ? (
           <p className="muted chart-empty">No active shipments.</p>
         ) : (

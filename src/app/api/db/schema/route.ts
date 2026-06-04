@@ -39,7 +39,7 @@ const NORMALIZATION_NOTES: Record<string, string> = {
   shipments: "Core fact table. Status enum + check constraint enforces 3NF (no derived data stored).",
   shipment_events: "Resolves repeating tracking history out of shipments (1NF). Normalized one-to-many.",
   delivery_assignments: "Junction between shipment, driver and vehicle. UNIQUE(shipment_id) enforces 1:1 assignment.",
-  payments: "1:1 with shipment but separated so payment lifecycle (pending → collected) is independent.",
+  payments: "1:1 with shipment but separated so payment lifecycle (pending -> collected) is independent.",
   audit_logs: "Append-only history written by triggers. JSONB diff avoids needing one column per audited field.",
   driver_locations: "Time-series of driver GPS heartbeats. Separated from drivers to keep current state row small and indexable on (driver_id, recorded_at DESC)."
 };
